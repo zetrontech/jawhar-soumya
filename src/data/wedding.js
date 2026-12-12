@@ -37,6 +37,11 @@ export const wedding = {
     start: '20270111T053000Z',
     end: '20270111T093000Z',
   },
+  blessing: {
+    arabic: 'بارك الله لكما وبارك عليكما وجمع بينكما في خير',
+    translation:
+      'May Allah bless you both, shower His blessings upon you, and unite you in goodness.',
+  },
   venue: {
     name: 'Ababeel Palace Auditorium',
     city: 'Thalikulam',

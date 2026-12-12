@@ -4,6 +4,7 @@ import HeroSection from './components/HeroSection'
 import InvitationMessage from './components/InvitationMessage'
 import SaveTheDateInteractive from './components/SaveTheDateInteractive'
 import CeremonyTimeline from './components/CeremonyTimeline'
+import BlessingCard from './components/BlessingCard'
 import FinalInvitation from './components/FinalInvitation'
 import Monogram from './components/Monogram'
 
@@ -19,6 +20,8 @@ const PRELOAD = [
   '/images/save-the-date-couple-desktop.webp',
   '/images/save-the-date-couple.webp',
   '/images/nikkah-ceremony-hands.webp',
+  '/invite-desktop.webp?v=js',
+  '/invite.webp?v=js',
 ]
 
 const loadImage = (src) =>
@@ -88,7 +91,7 @@ export default function App() {
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
       >
-        <source src="/music-invitation.mp3" type="audio/mpeg" />
+        <source src="/music-invitation.mp3?v=nasheed" type="audio/mpeg" />
       </audio>
 
       {ready && !complete && (
@@ -127,6 +130,7 @@ export default function App() {
             <SaveTheDateInteractive>
               <CeremonyTimeline />
             </SaveTheDateInteractive>
+            <BlessingCard />
             <FinalInvitation />
           </div>
         </main>
