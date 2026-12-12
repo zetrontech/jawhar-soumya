@@ -7,6 +7,7 @@ import CeremonyTimeline from './components/CeremonyTimeline'
 import BlessingCard from './components/BlessingCard'
 import FinalInvitation from './components/FinalInvitation'
 import Monogram from './components/Monogram'
+import { wedding as w } from './data/wedding'
 
 const PRELOAD = [
   '/images/intro-luxury-botanical-desktop.webp',
@@ -20,8 +21,8 @@ const PRELOAD = [
   '/images/couple-thattam-desktop.webp',
   '/images/couple-thattam.webp',
   '/images/nikkah-ceremony-hands.webp',
-  '/invite-desktop.webp?v=js',
-  '/invite.webp?v=js',
+  w.blessingImg.desktop,
+  w.blessingImg.mobile,
 ]
 
 const loadImage = (src) =>
@@ -91,7 +92,7 @@ export default function App() {
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
       >
-        <source src="/music-invitation.mp3?v=rahmatun2" type="audio/mpeg" />
+        <source src="/music-invitation.mp3?v=rahmatun3" type="audio/mpeg" />
       </audio>
 
       {ready && !complete && (

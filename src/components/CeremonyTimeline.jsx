@@ -26,7 +26,7 @@ function Countdown() {
   if (t.done) return <p className="rx-countdown-done">Alhamdulillah, the day is here.</p>
   const units = ['Days', 'Hours', 'Mins', 'Secs']
   return (
-    <div className="rx-countdown" role="timer" aria-label="Countdown to the wedding reception">
+    <div className="rx-countdown" role="timer" aria-label={`Countdown to the ${w.event.title}`}>
       {units.map((u, i) => (
         <div className="rx-cd-group" key={u}>
           {i > 0 && <span className="rx-cd-sep" aria-hidden="true">:</span>}
@@ -57,8 +57,8 @@ const boxes = [
   },
   {
     label: 'Time',
-    main: w.reception.time,
-    sub: w.reception.timeSub,
+    main: w.event.time,
+    sub: w.event.timeSub,
     icon: (
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="12" cy="12" r="9" {...gold} />
@@ -87,18 +87,18 @@ export default function CeremonyTimeline() {
         <Reveal as="header" className="ceremony-heading">
           <div>
             <p>THE DAY</p>
-            <span>A joyful gathering over lunch.</span>
+            <span>{w.headingSub}</span>
           </div>
           <h2 id="day-title">
-            <span>Wedding</span>
-            <em>Reception</em>
+            <span>{w.heading[0]}</span>
+            <em>{w.heading[1]}</em>
           </h2>
         </Reveal>
         <Reveal as="figure" className="ceremony-photo" delay="80ms">
           <img src="/images/nikkah-ceremony-hands.webp" alt="A bride and groom holding hands" />
           <figcaption>{w.numericDate}</figcaption>
         </Reveal>
-        <div className="rx-boxes" aria-label="Wedding reception details">
+        <div className="rx-boxes" aria-label={`${w.event.title} details`}>
           {boxes.map((b, i) => (
             <Reveal as="article" key={b.label} className="rx-box" delay={`${100 + i * 90}ms`}>
               <div className="rx-icon">{b.icon}</div>

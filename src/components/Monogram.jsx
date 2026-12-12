@@ -5,10 +5,10 @@ export default function Monogram({ compact, light, className = '' }) {
     .filter(Boolean)
     .join(' ')
   return (
-    <span className={cls} aria-label={`${wedding.groom.initial} and ${wedding.bride.initial}`}>
-      <span>{wedding.groom.initial}</span>
+    <span className={cls} aria-label={`${wedding.first.initial} and ${wedding.second.initial}`}>
+      <span>{wedding.first.initial}</span>
       <i>×</i>
-      <span>{wedding.bride.initial}</span>
+      <span>{wedding.second.initial}</span>
     </span>
   )
 }

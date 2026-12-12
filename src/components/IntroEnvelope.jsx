@@ -23,15 +23,15 @@ export default function IntroEnvelope({ onOpen, onComplete, onPointerDown }) {
     >
       <img className="intro-botanical intro-botanical-left" src="/images/botanical-line-art.webp" alt="" aria-hidden="true" />
       <img className="intro-botanical intro-botanical-right" src="/images/botanical-line-art.webp" alt="" aria-hidden="true" />
-      <div className="intro-corner intro-corner-top">THE WEDDING · 2027</div>
+      <div className="intro-corner intro-corner-top">THE {wedding.kind.toUpperCase()} · {wedding.year}</div>
       <div className="intro-corner intro-corner-bottom">
-        {wedding.groom.label} &amp; {wedding.bride.label}
+        {wedding.first.label} &amp; {wedding.second.label}
       </div>
       <button
         className="envelope-trigger"
         type="button"
         disabled={opening}
-        aria-label={`Open ${wedding.groom.name} and ${wedding.bride.name}'s wedding invitation`}
+        aria-label={`Open ${wedding.first.name} and ${wedding.second.name}'s ${wedding.kind} invitation`}
         onClick={open}
       >
         <span className="envelope-stage" aria-hidden="true">
@@ -61,14 +61,14 @@ export default function IntroEnvelope({ onOpen, onComplete, onPointerDown }) {
             </span>
           </span>
           <span className="envelope-reveal-copy">
-            <small>THE WEDDING OF</small>
+            <small>THE {wedding.kind.toUpperCase()} OF</small>
             <strong>
-              {wedding.groom.name} <i>&amp;</i> {wedding.bride.name}
+              {wedding.first.name} <i>&amp;</i> {wedding.second.name}
             </strong>
             <span>{wedding.numericDate}</span>
           </span>
           <span className="envelope-instruction">
-            <small>WEDDING INVITATION</small>
+            <small>{wedding.kind.toUpperCase()} INVITATION</small>
             <span className="instruction-desktop">Click the seal to open</span>
             <span className="instruction-mobile">Tap the seal to open</span>
           </span>

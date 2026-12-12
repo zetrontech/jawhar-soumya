@@ -1,4 +1,5 @@
 import Reveal from './Reveal'
+import { wedding as w } from '../data/wedding'
 import SectionLabel from './SectionLabel'
 
 const mobileLines = [
@@ -40,7 +41,7 @@ export default function InvitationMessage() {
           <p>
             Your presence and prayers will make
             <br />
-            our wedding celebration complete.
+            our {w.celebration} celebration complete.
           </p>
         </div>
       </div>
@@ -61,7 +62,7 @@ export default function InvitationMessage() {
             <p>
               Your presence and prayers will make
               <br />
-              our wedding celebration complete.
+              our {w.celebration} celebration complete.
             </p>
           </Reveal>
         </div>

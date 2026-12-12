@@ -8,7 +8,7 @@ import { wedding as w, shareTitle } from '../data/wedding'
 function icsEvent(uid, summary, start, end, description) {
   return [
     'BEGIN:VEVENT',
-    `UID:${uid}@jawhar-soumya`,
+    `UID:${uid}-${w.slug}@jawhar-soumya`,
     `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').split('.')[0]}Z`,
     `DTSTART:${start}`,
     `DTEND:${end}`,
@@ -24,15 +24,15 @@ function downloadCalendar() {
   const ics = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Jawhar & Soumya//Wedding Reception//EN',
+    `PRODID:-//Jawhar & Soumya//${w.event.title}//EN`,
     'CALSCALE:GREGORIAN',
-    icsEvent('reception', `${w.groom.name} & ${w.bride.name} — Wedding Reception`, w.reception.start, w.reception.end, 'Join us for the wedding reception.'),
+    icsEvent(w.slug, `${w.first.name} & ${w.second.name} — ${w.event.title}`, w.event.start, w.event.end, `Join us for the ${w.event.title}.`),
     'END:VCALENDAR',
   ].join('\r\n')
   const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }))
   const a = document.createElement('a')
   a.href = url
-  a.download = 'jawhar-soumya-reception.ics'
+  a.download = `jawhar-soumya-${w.slug}.ics`
   document.body.appendChild(a)
   a.click()
   a.remove()
@@ -45,7 +45,7 @@ export default function FinalInvitation() {
   async function share() {
     const data = {
       title: shareTitle,
-      text: `Join us for the wedding reception of ${w.groom.name} & ${w.bride.name} on ${w.displayDate} at ${w.venue.name}, ${w.venue.city}.`,
+      text: `Join us for the ${w.event.title} of ${w.first.name} & ${w.second.name} on ${w.displayDate} at ${w.venue.name}, ${w.venue.city}.`,
       url: window.location.href,
     }
     try {
@@ -78,20 +78,20 @@ export default function FinalInvitation() {
             <i />
           </span>
         </header>
-        <p className="sr-only">{w.groom.name} and {w.bride.name}, illustrated together.</p>
+        <p className="sr-only">{w.first.name} and {w.second.name}, illustrated together.</p>
         <Reveal as="p" className="final-copy" delay="140ms">
           Your presence, prayers and blessings will make this beginning all the more meaningful. We look forward to
-          sharing the joy of our wedding with you.
+          sharing the joy of our {w.celebration} with you.
         </Reveal>
         <Reveal className="final-details" delay="160ms">
           <div className="final-names">
-            <span>{w.groom.name}</span>
+            <span>{w.first.name}</span>
             <i>&amp;</i>
-            <span>{w.bride.name}</span>
+            <span>{w.second.name}</span>
           </div>
           <p className="final-families">
-            <span><b>{w.groom.fullName}</b>{w.groom.family}<br />{w.groom.lineage}</span>
-            <span><b>{w.bride.fullName}</b>{w.bride.family}<br />{w.bride.lineage}</span>
+            <span><b>{w.first.fullName}</b>{w.first.family}<br />{w.first.lineage}</span>
+            <span><b>{w.second.fullName}</b>{w.second.family}<br />{w.second.lineage}</span>
           </p>
           <div className="final-compliments">
             <small>With Best Compliments from</small>
@@ -111,7 +111,7 @@ export default function FinalInvitation() {
         </Reveal>
       </div>
       <div className="footer-line">
-        <span>{w.groom.initial} × {w.bride.initial}</span>
+        <span>{w.first.initial} × {w.second.initial}</span>
         <span>{w.venue.city} · {w.year}</span>
         <span className="footer-credit">
           <Credit />

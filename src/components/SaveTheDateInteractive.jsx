@@ -63,12 +63,12 @@ export default function SaveTheDateInteractive({ children }) {
           <p>TWO LIVES · ONE BEGINNING</p>
         </div>
         <div className="split-panel split-left">
-          <span>{w.groom.label}</span>
-          <small>THE GROOM</small>
+          <span>{w.first.label}</span>
+          <small>{w.first.role}</small>
         </div>
         <div className="split-panel split-right">
-          <span>{w.bride.label}</span>
-          <small>THE BRIDE</small>
+          <span>{w.second.label}</span>
+          <small>{w.second.role}</small>
         </div>
         <div className="split-monogram">
           <Monogram light />
