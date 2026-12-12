@@ -16,4 +16,10 @@ rep(/Jawhar &amp; Soumya — Wedding Reception/g, 'Soumya &amp; Jawhar — Nikah
 rep(/\/og-preview\.jpg/g, '/og-nikah.jpg')
 rep(/(<meta property="og:image:alt" content=")[^"]*/, `$1Soumya &amp; Jawhar Nikah invitation`)
 writeFileSync('dist/nikah.html', h)
-console.log('wrote dist/nikah.html')
+// Fresh share link for WhatsApp (its cache kept /nikah without a preview): new path, new image name, no og:url.
+const fresh = h
+  .replace(/\s*<meta property="og:url" content="[^"]*" \/>/, '')
+  .replace(/\/og-nikah\.jpg/g, '/nikah-invite-preview.jpg')
+if (fresh.includes('og:url') || !fresh.includes('nikah-invite-preview.jpg')) throw new Error('nikah-invite: rewrite failed')
+writeFileSync('dist/nikah-invite.html', fresh)
+console.log('wrote dist/nikah.html + dist/nikah-invite.html')

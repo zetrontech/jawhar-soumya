@@ -107,6 +107,6 @@ const nikah = {
   shareTitle: 'Soumya & Jawhar — Nikah Invitation',
 }
 
-const isNikah = typeof location !== 'undefined' && /^\/nikah(\/|$)/.test(location.pathname)
+const isNikah = typeof location !== 'undefined' && /^\/nikah/.test(location.pathname)
 export const wedding = isNikah ? nikah : reception
 export const shareTitle = wedding.shareTitle
