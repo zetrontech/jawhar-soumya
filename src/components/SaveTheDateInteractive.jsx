@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import Monogram from './Monogram'
 import { wedding as w } from '../data/wedding'
 
-const COUPLE_MOBILE = '/images/save-the-date-couple.webp'
+const COUPLE_MOBILE = '/images/couple-thattam.webp'
 
 export default function SaveTheDateInteractive({ children }) {
   const sectionRef = useRef(null)
@@ -44,7 +44,7 @@ export default function SaveTheDateInteractive({ children }) {
         <div className="date-reveal">
           <picture aria-hidden="true">
             <source media="(max-width: 700px)" srcSet={COUPLE_MOBILE} />
-            <img className="date-reveal-bg" src="/images/save-the-date-couple-desktop.webp" alt="" />
+            <img className="date-reveal-bg" src="/images/couple-thattam-desktop.webp" alt="" />
           </picture>
           <div className="date-reveal-shade" aria-hidden="true" />
           <div className="date-caption">SAVE THE DATE</div>

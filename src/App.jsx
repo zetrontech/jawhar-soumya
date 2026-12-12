@@ -17,8 +17,8 @@ const PRELOAD = [
   '/images/botanical-line-art.webp',
   '/images/islamic-arch-line-art.webp',
   '/images/ivory-paper-texture.jpg',
-  '/images/save-the-date-couple-desktop.webp',
-  '/images/save-the-date-couple.webp',
+  '/images/couple-thattam-desktop.webp',
+  '/images/couple-thattam.webp',
   '/images/nikkah-ceremony-hands.webp',
   '/invite-desktop.webp?v=js',
   '/invite.webp?v=js',
@@ -91,7 +91,7 @@ export default function App() {
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
       >
-        <source src="/music-invitation.mp3?v=nasheed" type="audio/mpeg" />
+        <source src="/music-invitation.mp3?v=rahmatun" type="audio/mpeg" />
       </audio>
 
       {ready && !complete && (
